@@ -1,0 +1,138 @@
+---
+title: "Assignment 4 Notebook Group 6"
+author: "James Bermeo, Kelsey Donofrio, George Khramtchenko"
+date: "9/28/2025"
+output: html_document
+toc: true
+number_sections: false
+toc_float: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+install.packages("pdist")
+
+library(ISwR)
+library(pdist)
+```
+
+# Problem 1
+```{r}
+mean <- 35
+n <- 10000
+standard_deviation <- 2
+
+min_as_a <- mean - standard_deviation * sqrt(3)
+max_as_b <- mean + standard_deviation * sqrt(3)
+```
+
+## Problem 1a 
+```{r}
+# 10,000 random samples of size 4 from these distributions
+sample_size <- 4
+X <- replicate(n, mean(runif(sample_size, min = min_as_a, max = max_as_b)))
+
+cat("The average of the sample means is:", round(mean(X), digits = 3), "\n")
+cat("The standard deviation of the sample means is:", round(sd(X), digits = 3))
+```
+## Problem 1b
+```{r}
+# 10,000 random samples of size 40 from these distributions
+sample_size <- 40
+X <- replicate(n, mean(runif(sample_size, min = min_as_a, max = max_as_b)))
+
+cat("The average of the sample means is:", round(mean(X), digits = 3), "\n")
+cat("The standard deviation of the sample means is:", round(sd(X), digits = 3))
+```
+## Problem 1c
+```{r}
+# 10,000 random samples of size 4 from these distributions
+sample_size <- 4
+Y <- replicate(n, mean(rnorm(sample_size, mean, standard_deviation)))
+
+cat("The average of the sample means is:", round(mean(Y), digits = 3), "\n")
+cat("The standard deviation of the sample means is:", round(sd(Y), digits = 3))
+```
+## Problem 1d 
+```{r}
+# 10,000 random samples of size 40 from these distributions
+sample_size <- 40
+Y <- replicate(n, mean(rnorm(sample_size, mean, standard_deviation)))
+
+cat("The average of the sample means is:", round(mean(Y), digits = 3), "\n")
+cat("The standard deviation of the sample means is:", round(sd(Y), digits = 3))
+```
+## Problem 1e 
+```{r}
+cat("According to Perusall, the Central Limit Theorem states as the sample size gets large enough, the sampling distribution of the mean is approximately normally distributed. This theorem applies regardless of the shape of the distribution of the individual values in the population. \n\nWhat this means is that the average of the sample means is equal to the population means, which makes sense. Based on the previously acquired data, the averages of the sample means were all extremely close to 35, the original mean value. Variations in standard deviations between the total population and individual samples, however, were more pronounced but expected, as the standard deviations of the sample size are always smaller than the population standard deviation.\n\nThat said, the CLT applied to all 4 parts of this problem, most specifically to parts 1a and 1b, the uniform distribution, but not excluding the normal distribution parts 1c and 1d.")
+```
+
+# Problem 2
+```{r}
+age <- 75
+mean <- 68
+n <- 10000
+standard_deviation <- 3.5
+```
+## Problem 2a
+```{r}
+proportion_of_prps_beyond_age_75 <- 1 - pnorm(age, mean = mean, sd = standard_deviation)
+cat("The proportion of the plan recipients would receive payments beyond age 75 is: ", proportion_of_prps_beyond_age_75)
+```
+## Problem 2b
+```{r}
+proportion_of_prs_dead_before_65 <- pnorm(65, mean = mean, sd = standard_deviation)
+cat("The proportion of the plan recipients that die before they reach the standard retirement age of 65 is: ", proportion_of_prs_dead_before_65)
+```
+## Problem 2c
+```{r}
+age_at_which_payments_ceased <- qnorm(0.86, mean = mean, sd = standard_deviation)
+cat("The age at which payments have ceased for approximately 86% of the plan participants: ", age_at_which_payments_ceased)
+```
+# Problem 3
+```{r}
+mean <- 15
+# prob between 16 & 17 seconds
+prob1 <- 0.13
+# prob below 13 seconds
+prob2 <- 0.07
+```
+
+## Problem 3a
+```{r}
+# prob time elapsed between two consecutive trades > 17 seconds
+1 - pnorm(17, mean = 15,sd = (13-15) / qnorm(0.07))
+```
+## Problem 3b
+```{r}
+# prob that time elapsed between two consecutive trades will be between 13-14 seconds
+pnorm(14, mean = 15, sd = (13 - 15) / qnorm(0.07)) - pnorm(13, mean = 15, sd = (13 - 15) / qnorm(0.07))
+
+```
+## Problem 3c
+```{r}
+# prob that time elapsed between two consecutive trades will be between 15 and 16 seconds
+pnorm(16, mean = 15, sd = (13 - 15) / qnorm(0.07)) - pnorm(15, mean = 15, sd = (13 - 15) / qnorm(0.07))
+```
+## Problem 3d
+```{r}
+# time elapsed will be longer than how many seconds when prob is 80%
+qnorm(0.20, mean = 15, sd = (13 - 15) / qnorm(0.07))
+```
+
+# Problem 4
+## Problem 4a
+```{r}
+1 - pexp(4.5,1/3)
+```
+## Problem 4b
+```{r}
+1 - pexp(1.5,1/3)
+```
+## Problem 4c
+```{r}
+qexp(.90, 1/3)
+```
+## Problem 4d
+```{r}
+1 - pexp(2.8,1/2.8)
+```

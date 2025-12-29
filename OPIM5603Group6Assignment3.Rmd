@@ -1,0 +1,127 @@
+---
+title: "Assignment 3 Notebook Group 6"
+author: "James Bermeo, Kelsey Donofrio, George Khramtchenko"
+date: "9/21/2025"
+output: html_document
+toc: true
+number_sections: false
+toc_float: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+install.packages("pdist")
+
+library(ISwR)
+library(pdist)
+```
+dexp(x, rate = 1, log = FALSE) 
+pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)
+qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)
+rexp(n, rate = 1)
+
+# Problem 1
+## Problem 1a 
+```{r}
+# Creation of vectors "xValues and "pmfValues"
+xValues <- 15:21
+pmfValues <- c(0.1, 0.15, 0.2, 0.2, 0.15, 0.10, 0.10)
+```
+## Problem 1b
+```{r}
+# Probability that number of days to complete project is ≥ 18
+prob_geq_18 <- sum(pmfValues[xValues >= 18])
+prob_geq_18
+```
+## Problem 1c
+```{r}
+# Expected value of X
+exp_val_x <- sum(xValues * pmfValues)
+exp_val_x
+```
+## Problem 1d 
+```{r}
+# Variance of X
+var_x <- sum((xValues - exp_val_x)^2 * pmfValues)
+var_x
+```
+
+# Problem 2
+## Problem 2a
+```{r}
+Exact_Probability <- dbinom(6, 100, 0.02)
+cat(Exact_Probability)
+```
+## Problem 2b
+```{r}
+Least_Probability <- 1 - pbinom(5, 100, 0.02)
+cat(Least_Probability)
+```
+## Problem 2c
+```{r}
+At_Most_Probability <- pbinom(3, 100, 0.02)
+cat(At_Most_Probability)
+```
+## Problem 2d
+```{r}
+Exact_Prob <- dbinom(6, 100, 0.06)
+Least_Prob <- 1 - pbinom(5, 100, 0.06)
+At_Most_Prob <- pbinom(3, 100, 0.06)
+cat(Exact_Prob)
+cat(Least_Prob)
+cat(At_Most_Prob)
+```
+
+# Problem 3
+
+```{r}
+# Define starter variables
+avg_ticket <- 5
+mean <- 6.4
+```
+
+## Problem 3a
+```{r}
+probability_less_than_6_tickets <- ppois(avg_ticket, mean)
+paste("The probability that less than 6 tickets are written on a randomly selected day is: ", round(probability_less_than_6_tickets, digits = 3))
+```
+## Problem 3b
+```{r}
+num_of_written_tickets <- 6
+probability_exactly_6_tickets <- dpois(num_of_written_tickets, mean)
+paste("The probability that exactly 6 tickets are written on a randomly selected day is: ", round(probability_exactly_6_tickets, digits = 3))
+```
+## Problem 3c
+```{r}
+num_of_written_tickets <- 4
+probability_x_is_4 <- dpois(num_of_written_tickets, mean)
+paste("The probability that exactly 4 tickets are written from this population on a randomly selected day is: ", round(probability_x_is_4, digits = 3))
+
+num_of_written_tickets <- 5
+probability_x_is_5 <- dpois(num_of_written_tickets, mean)
+paste("The probability that exactly 5 tickets are written from this population on a randomly selected day is: ", round(probability_x_is_5, digits = 3))
+
+less_than_6_more_than_3_tickets <- probability_x_is_4 + probability_x_is_5
+paste("The probability that less than six but more than three tickets are written from this population on a randomly selected day results to be: ", round(less_than_6_more_than_3_tickets, digits = 3))
+```
+
+# Problem 4
+## Problem 4a
+```{r}
+#  Define a random variable for the lifetime of a single light bulb
+lambda <- 1/5
+# find the probability that the lifetime of a light bulb is more than 7 years
+prob_gt7 <- pexp(7, rate = lambda, lower.tail = FALSE)
+prob_gt7
+```
+## Problem 4b
+```{r}
+# probability lifetime of a light bulb > 4 years
+prob_gt4 <- pexp(4, rate = lambda, lower.tail = FALSE)
+prob_gt4
+```
+## Problem 4c
+```{r}
+# Light bulb has lasted for 6 years, prob that its remaining lifetime > 4 years
+prob_cond <- pexp(4, rate = lambda, lower.tail = FALSE)
+prob_cond
+```

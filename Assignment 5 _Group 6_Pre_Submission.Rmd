@@ -1,0 +1,275 @@
+---
+title: "Assignment 5 Notebook Group 6"
+author: "James Bermeo, Kelsey Donofrio, George Khramtchenko"
+date: "10/17/2025"
+output: html_document
+toc: true
+number_sections: false
+toc_float: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+install.packages("DescTools")
+install.packages("moments")
+install.packages("ISwR")
+install.packages("boot")
+install.packages("simpleboot")
+
+library(ISwR)
+library(simpleboot)
+library(pdist)
+library(ggplot2)
+library(moments)
+
+attach(Baseball_Games)
+```
+
+# Problem 1
+## Problem 1a
+```{r}
+cat("The null hypothesis states that the drums contain fewer than 200 gallons of oil, represented as μ < 200.")
+```
+## Problem 1b
+```{r}
+cat("The alternative hypothesis states that the drums contain more than 200 gallons of oil, represented as μ > 200.")
+```
+## Problem 1c
+```{r}
+μ0 <- 200
+cat("In the statistical test, μ0 is:", μ0)
+```
+## Problem 1d
+```{r}
+cat("The population parameter that the statistical test is concerned with is the mean number of gallons of oil in the drums that are distributed by the company.")
+```
+## Problem 1e
+```{r}
+cat("An estimator is a sample statistic that can be used to estimate the population parameter that the statistical tests are testing.")
+```
+## Problem 1f
+```{r}
+cat("Yes, assuming that the provided data follows a normal distribution, using the parametric tests discussed in class is applicable because if we know the sample size (n should be equal to or greater than 30 to adhere to the Central Limit Theorem and sample size threshold), the sample mean, and the population standard deviation, then utilizing the z-test is applicable.")
+```
+## Problem 1g
+```{r}
+confidence_level <- 90
+standard_error <- 1.23 /sqrt(35)
+cat("The standard deviation is:", round(standard_error, 3))
+
+alpha <- 0.10
+t_critical_value <- qt(1-alpha, df = 35 - 1)
+cat("\nThe t-critical value is:", round(t_critical_value, 3))
+
+mu0 <- 200
+T_Critical_Sample_M <- mu0 + t_critical_value * standard_error
+cat("\n\nThe t-test critical value is:", round(T_Critical_Sample_M, 3))
+
+Z_critical_value <- qnorm(1-alpha)
+Z_Critical_Sample_M <- mu0 + Z_critical_value * standard_error
+cat("\nThe z-test critical value is:", round(Z_Critical_Sample_M, 3))
+
+cat("\n\nFor the t-test, values greater than", round(T_Critical_Sample_M, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%. For the z-test, values greater than", round(Z_Critical_Sample_M, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%.")
+```
+## Problem 1h
+```{r}
+confidence_level <- 95
+standard_error <- 1.23 /sqrt(35)
+cat("The standard deviation is:", round(standard_error, 3))
+
+alpha <- 0.05
+t_critical_value <- qt(1-alpha, df = 35 - 1)
+cat("\nThe t-critical value is:", round(t_critical_value, 3))
+
+mu0 <- 200
+T_Critical_Sample_M <- mu0 + t_critical_value * standard_error
+cat("\n\nThe t-test critical value is:", round(T_Critical_Sample_M, 3))
+
+Z_critical_value <- qnorm(1-alpha)
+Z_Critical_Sample_M <- mu0 + Z_critical_value * standard_error
+cat("\nThe z-test critical value is:", round(Z_Critical_Sample_M, 3))
+
+cat("\n\nFor the t-test, values greater than", round(T_Critical_Sample_M, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%. For the z-test, values greater than", round(Z_Critical_Sample_M, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%.")
+```
+## Problem 1i
+```{r}
+confidence_level <- 99
+standard_error <- 1.23 /sqrt(35)
+cat("The standard deviation is:", round(standard_error, 3))
+
+alpha <- 0.01
+t_critical_value <- qt(1-alpha, df = 35 - 1)
+cat("\nThe t-critical value is:", round(t_critical_value, 3))
+
+mu0 <- 200
+T_Critical_Sample_M <- mu0 + t_critical_value * standard_error
+cat("\n\nThe t-test critical value is:", round(T_Critical_Sample_M, 3))
+
+Z_critical_value <- qnorm(1-alpha)
+Z_Critical_Sample_M <- mu0 + Z_critical_value * standard_error
+cat("\nThe z-test critical value is:", round(Z_Critical_Sample_M, 3))
+
+cat("\n\nFor the t-test, values greater than", round(T_Critical_Sample_M, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%. For the z-test, values greater than", round(Z_Critical_Sample_M, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%.")
+```
+## Problem 1j
+```{r}
+sample_size <- 35
+confidence_level <- 0.90
+significance_level <- 1 - confidence_level
+degrees_of_freedom <- sample_size - 1
+
+# This is a right-tailed test because average number of gallons is over 200.
+t_test_critical_value <- qt(confidence_level, degrees_of_freedom)
+cat("T-test Critical Value:", round(t_test_critical_value, 3), "\n")
+cat("T-test Rejection Region: T >", round(t_test_critical_value, 3), "\n\n")
+
+z_test_critical_value <- qnorm(confidence_level)
+cat("Z-test Critical Value:", round(t_test_critical_value, 3), "\n")
+cat("Z-test Rejection Region: T >", round(z_test_critical_value, 3))
+
+cat("\n\nFor the t-test, values greater than", round(t_test_critical_value, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%. For the z-test, values greater than", round(z_test_critical_value, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%.")
+```
+## Problem 1k
+```{r}
+sample_size <- 35
+confidence_level <- 0.95
+significance_level <- 1 - confidence_level
+degrees_of_freedom <- sample_size - 1
+
+# This is a right-tailed test because average number of gallons is over 200.
+t_test_critical_value <- qt(confidence_level, degrees_of_freedom)
+cat("T-test Critical Value:", round(t_test_critical_value, 3), "\n")
+cat("T-test Rejection Region: T >", round(t_test_critical_value, 3), "\n\n")
+
+z_test_critical_value <- qnorm(confidence_level)
+cat("Z-test Critical Value:", round(z_test_critical_value, 3), "\n")
+cat("Z-test Rejection Region: T >", round(z_test_critical_value, 3))
+
+cat("\n\nFor the t-test, values greater than", round(t_test_critical_value, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%. For the z-test, values greater than", round(z_test_critical_value, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%.")
+```
+## Problem 1l
+```{r}
+sample_size <- 35
+confidence_level <- 0.99
+significance_level <- 1 - confidence_level
+degrees_of_freedom <- sample_size - 1
+
+# This is a right-tailed test because average number of gallons is over 200.
+t_test_critical_value <- qt(confidence_level, degrees_of_freedom)
+cat("T-test Critical Value:", round(t_test_critical_value, 3), "\n")
+cat("T-test Rejection Region: T >", round(t_test_critical_value, 3), "\n\n")
+
+z_test_critical_value <- qnorm(confidence_level)
+cat("Z-test Critical Value:", round(z_test_critical_value, 3), "\n")
+cat("Z-test Rejection Region: T >", round(z_test_critical_value, 3))
+
+cat("\n\nFor the t-test, values greater than", round(t_test_critical_value, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%. For the z-test, values greater than", round(z_test_critical_value, 3), "would lead me to reject the null hypothesis at a confidence level of", confidence_level, "%.")
+```
+## Problem 1m
+```{r}
+sample_size <- 35
+population_parameter <- 202.52
+μ0 <- 200
+standard_deviation <- 1.23
+degrees_of_freedom <- sample_size - 1
+
+t_statistic <- (population_parameter - μ0) / (standard_deviation / sqrt(sample_size))
+cat("Test statistic:", round(t_statistic, 3))
+
+p_value_from_t_distribution <- pt(q = t_statistic, df = degrees_of_freedom, lower.tail = FALSE)
+cat("\nP-value based on t-distribution with", degrees_of_freedom, "degrees of freedom:", p_value_from_t_distribution)
+
+p_value_from_z_distribution <- pnorm(q = t_statistic, lower.tail = FALSE)
+cat("\nP-value based on normal distribution with", degrees_of_freedom, "degrees of freedom (z-test):", p_value_from_z_distribution, "\n")
+```
+## Problem 1n
+```{r}
+cat("The minimum confidence level for which one would reject the null hypothesis is 1 - p. For both the p-values based on t-distribution and normal distribution (based off of the previous example), they are incredibly high and are so close to 100% that it is safe to say the null hypothesis would be rejected at the 100% confidence level.")
+```
+## Problem 1o
+```{r}
+cat("When comparing with the rejection region of problem 1l, the calculated test statistic (T = 12.121) is noticeably higher than the critical value of 1.307 for the t-test and results in the rejection of the null hypothesis. For the z-test, the calculated test statistic (T = 12.121) is noticeably higher than the critical value of 1.282 for the p-test and also results in the rejection of the null hypothesis.\n\n")
+
+cat("In conclusion, our calculations yield sufficient evidence to reject the null hypothesis, implying that the average gallons of oil is in fact greater than 200 gallons. Both the p-value and the definition of rejection regions can be used, as the p-value gives a precise measurement and interpretation at different confidence levels, while the rejection regions allow us to understand if a null hypothesis should be rejected or kept.")
+```
+# Problem 2
+```{r}
+baseball_time_mean <- mean(Baseball_Games$Time)
+cat("The mean baseball game time is:", round(baseball_time_mean, 2), "minutes.")
+
+game_target_time <- 213
+cat("\nThe targeted average game length time is", game_target_time, "minutes.")
+
+baseball_time_sd <- sd(Time)
+cat("\nThe baseball game standard deviation is:", round(baseball_time_sd, 2), "minutes.")
+
+hist(Baseball_Games$Time, main = "Histogram of Baseball Game Times (in minutes)", xlab = "Game Time in Minutes", ylab = "Frequency")
+
+boxplot(Baseball_Games$Time, main = "Boxplot of Baseball Game Times (in minutes)", ylab = "Game Time in Minutes")
+```
+## Problem 2a
+```{r}
+cat("The null hypothesis states that the average length of baseball games is less than", game_target_time, "minutes, μ <", game_target_time)
+```
+## Problem 2b
+```{r}
+cat("The alternative hypothesis states that the average length of baseball games is more than", game_target_time, "minutes, μ >", game_target_time)
+```
+## Problem 2c
+```{r}
+cat("Yes. A parametric test in this statistical analysis is applicable because we are working with a finite data set to make assumptions on the sample population.")
+```
+## Problem 2d
+```{r}
+cat("Below is the t-test used to find the p-value:\n")
+t.test(Baseball_Games$Time, alternative = "greater", mu = 213, conf.level = 0.99)
+cat("The p-value in the statistical test is 0.9883.")
+```
+## Problem 2e
+```{r}
+cat("Based on the answer from Problem 2d, I would accept the null hypothesis because the p-value of 0.09883 is more than the significance level of 0.05, which concludes that the average game times are indeed less than", game_target_time, "minutes. This can additionally be confirmed by the average game time length previously calculated to be at", round(baseball_time_mean, 2), "minutes.")
+```
+## Problem 2f
+```{r}
+cat("Unfortunately, our team was unable to utilize the wBoot package to conduct the hypothesis test due to multiple issues regarding package installation and function access required to conduct the hypothesis test. This package is archived and is no longer part of the official CRAN network as of 04/04/2022.")
+```
+## Problem 2g
+```{r}
+cat("Hypothesis test to evaluate if claim is true at 90% confidence:\n")
+hypothesis_test_90_confidence <- t.test(Baseball_Games$Time, alternative = "less", mu = 240, conf.level = 0.90)
+hypothesis_test_90_confidence
+
+cat("Hypothesis test to evaluate if claim is true at 98% confidence:\n")
+hypothesis_test_98_confidence <- t.test(Baseball_Games$Time, alternative = "less", mu = 240, conf.level = 0.98)
+hypothesis_test_98_confidence
+```
+# Problem 3
+## Problem 3a
+```{r}
+cat("The null hypothesis states that there is no difference in the accuracy of the measurements between two nurses' determinations of 334 tuberculin reaction sizes, μ = 0.")
+```
+## Problem 3b
+```{r}
+cat("The alternative hypothesis states that there is a difference in the accuracy of the measurements between two nurses' determinations of 334 tuberculin reaction sizes, μ ≠ 0.")
+```
+## Problem 3c
+```{r}
+data(react)
+summary(react)
+hist(react, main="Histogram of react Data Set Measurements", xlab="Difference in Measurements")
+qqnorm(react);qqline(react)
+```
+## Problem 3d
+```{r}
+cat("Below is the t-test used to find the p-value:\n")
+tt <- t.test(react, mu = 0, alternative = "two.sided", conf.level = 0.95)
+tt
+
+cat("The p-value for the statistical test is 1.115e-13.")
+```
+## Problem 3e
+```{r}
+wt <- wilcox.test(react, mu = 0, alternative = "two.sided", exact=FALSE,conf.int=TRUE)
+wt
+
+cat("At a confidence level of 95%, I would reject the null hypothesis.")
+```

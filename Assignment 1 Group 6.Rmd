@@ -1,0 +1,152 @@
+---
+title: "Assignment 1 Notebook Group 6"
+author: "James Bermeo, Kelsey Donofrio, George Khramtchenko"
+date: "9/7/2025"
+output: html_document
+toc: true
+number_sections: false
+toc_float: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+#Problem 1 - Part 1
+
+```{r}
+## Problem 1a) Create a variable called my_first_variable and assign it value 35. 
+my_first_variable <- 35 
+
+## Problem 1b) In one R command, create a variable called my_second_variable and assign it to my_first_variable divided by 9, rounded to 3 significant digits. 
+my_second_variable <- signif(my_first_variable / 9, 3)
+
+## Problem 1c) Print the value stored in my_second_variable. 
+print(my_second_variable) 
+
+## Problem 1d) create a variable called my_third_variable, and use the floor function in R to round my_second_variable down to the nearest integer. 
+my_third_variable <- floor(my_second_variable) 
+
+## Problem 1e) Print the value stored in my_third_variable. 
+print(my_third_variable) 
+```
+
+# Problem 1 - Part 2
+
+```{r}
+# Problem 1 - 2a) Set the R seed to 8675309. 
+set.seed(8675309) 
+
+# Problem 1 - 2b) Plot a series of 20 numbers randomly drawn from the normal distribution with standard deviation 10 and mean 500. 
+plot(rnorm(n = 20, sd = 10, mean = 500)) 
+```
+
+# Problem 2
+
+```{r}
+# Create a vector called extractedAge, and set it equal to the age column of the data frame stroke in package ISwR
+library(ISwR)   
+data("stroke")
+extractedAge <- stroke$age
+```
+
+## Problem 2a
+
+```{r}
+# Create a histogram of the extractedAge vector
+hist <- stroke$age
+```
+
+## Problem 2b
+
+```{r}
+# create a vector called myBreaks of length 7 where the first element is 0, the last element is 100, and the internal elements are equally spaced between successive values. Add another argument to the histogram command which is called breaks and set it equal to myBreaks.
+mybreaks <- seq(0, 100, length.out = 7)
+hist(extractedAge, breaks = mybreaks)
+```
+
+## Problem 2c
+
+```{r}
+# Add a title called “Age Histogram”, and regenerate the plot. 
+hist(extractedAge, breaks = mybreaks, main = "Age Histogram") 
+```
+
+## Problem 2d
+
+```{r}
+# add descriptive x-label text, by setting the xlab argument. 
+hist(extractedAge, breaks = mybreaks, main = "Age Histogram", xlab = "Age")
+```
+
+## Problem 2e
+
+```{r}
+# Add color to the graph by setting the col argument to "blue". 
+hist(extractedAge, breaks = mybreaks, main = "Age Histogram", xlab = "Age of Patients", col = "blue")
+```
+
+## Problem 2f
+
+```{r}
+# Create a vector called myColors, and set it to the 6 colors of your choice, specified by textual name
+myColors <- c("deeppink", "darkturquoise", "springgreen3", "thistle1","lavender", "tomato")
+```
+
+## Problem 2g
+
+```{r}
+# Replaces the contents of myColors with a vector containing values 1-6 followed by plot regeneration.
+myColors <- 1:6 
+hist(extractedAge, breaks = mybreaks, main = "Age Histogram", xlab = "Age of Patients", col = myColors) 
+```
+
+## Problem 2h
+
+```{r}
+# Change argument to false followed by plot regeneration.
+hist(extractedAge, breaks = mybreaks, main = "Age Histogram", xlab = "Age of Patients", col = myColors, freq = FALSE)
+```
+
+# Problem 3
+
+## Problem 3a
+
+```{r}
+# Print the values that are stored in the coma column in index 759, 760, and 761. Now, print the values that result from applying the is.na function to these elements of the coma data frame. 
+is.na(stroke$coma) 
+print(stroke$coma[759:761]) 
+print(is.na(stroke$coma[759:761])) 
+```
+
+## Problem 3b
+
+```{r}
+# Use the function table to create a contingency table using the columns of stroke called coma and diab. 
+table(stroke$coma, stroke$diab) 
+  length(stroke$coma)
+```
+
+## Problem 3c
+
+```{r}
+# Create a variable called myFirstTable and store the result of the command in the variable. Print myFirstTable.
+myFirstTable <- table(stroke$coma, stroke$diab, useNA = "always") 
+print(myFirstTable)
+```
+
+## Problem 3d
+
+```{r}
+# Print the results rounded to 3 decimal places. 
+ round(prop.table(myFirstTable), 3)
+```
+
+## Problem 3e
+
+```{r}
+# Answer: The following command ensures that the sum of the rows equals 1
+prop.table(myFirstTable, 1) 
+# Answer: The following command ensures that the sum of the columns equals 1
+prop.table(myFirstTable, 2) 
+```

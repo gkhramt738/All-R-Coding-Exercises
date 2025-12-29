@@ -1,0 +1,241 @@
+---
+title: "Assignment 6 Notebook Group 6"
+author: "James Bermeo, Kelsey Donofrio, George Khramtchenko"
+date: "11/2/2025"
+output: html_document
+toc: true
+number_sections: false
+toc_float: true
+---
+```{r setup, include=FALSE}
+install.packages("DescTools")
+install.packages("moments")
+install.packages("ISwR")
+
+library(ISwR)
+library(ggplot2)
+library(moments)
+
+attach(BloodPressure)
+```
+
+# Problem 1
+## Problem 1a
+```{r}
+problem_one_a_vector <- data.frame(
+  X <- rnorm(30, 30, 5),
+  Y <- (X * 10) + rnorm(1, 3, 1)
+)
+
+# Do the linear regression, suppress model warnings
+linear.model_a <- lm(Y ~ X, data=problem_one_a_vector)
+model_summary <- suppressWarnings(summary(linear.model_a))
+
+# Draw a graph of the data to make sure the relationship makes sense
+plot(problem_one_a_vector$X, problem_one_a_vector$Y, pch=16, cex=2)
+abline(linear.model_a, lwd=5, col="red")
+
+# Define variables for use below
+variable_Y_pred_if_X_is <- 32.8
+coefficients <- coef(linear.model_a)
+r_squared_value <- model_summary$r.squared
+predicted_variable = data.frame(X = variable_Y_pred_if_X_is)
+
+cat("View the R-squared, F-value, and p-value through the summary below:\n")
+model_summary
+
+cat("*****************************\n")
+# Print the coefficients
+cat("\nThe coefficients of this linear model yield the following results:\n")
+print(coefficients)
+cat("\n*****************************\n")
+
+# Predict the value of Y, if X is equal to the targeted value defined above
+cat("\nIf X =", variable_Y_pred_if_X_is, "then the predicted value of Y is:\n")
+predict(linear.model_a, predicted_variable)
+cat("\n*****************************\n")
+
+# Display calculated R-squared value
+cat("\nThe R-squared value is: ", r_squared_value, "\n")
+cat("\n*****************************\n")
+```
+
+## Problem 1b
+```{r}
+problem_one_b_vector <- data.frame(
+  X <- runif(30, min = 20, max = 30),
+  Y <- (X * 10) + rnorm(1, 3, 1)
+)
+
+# Do the linear regression, suppress model warnings
+linear.model_b <- lm(Y ~ X, data=problem_one_b_vector)
+model_summary <- suppressWarnings(summary(linear.model_b))
+
+# Draw a graph of the data to make sure the relationship makes sense
+plot(problem_one_b_vector$X, problem_one_b_vector$Y, pch=16, cex=2)
+abline(linear.model_b, lwd=5, col="red")
+
+# Define variables for use below
+variable_Y_pred_if_X_is <- 32.8
+coefficients <- coef(linear.model_b)
+r_squared_value <- model_summary$r.squared
+predicted_variable = data.frame(X = variable_Y_pred_if_X_is)
+
+cat("View the R-squared, F-value, and p-value through the summary below:\n")
+model_summary
+
+cat("*****************************\n")
+# Print the coefficients
+cat("\nThe coefficients of this linear model yield the following results:\n")
+print(coefficients)
+cat("\n*****************************\n")
+
+# Predict the value of Y, if X is equal to the targeted value defined above
+cat("\nIf X =", variable_Y_pred_if_X_is, "then the predicted value of Y is:\n")
+predict(linear.model_b, predicted_variable)
+cat("\n*****************************\n")
+
+# Display calculated R-squared value
+cat("\nThe R-squared value is: ", r_squared_value, "\n")
+cat("\n*****************************\n")
+```
+
+## Problem 1c
+```{r}
+problem_one_c_vector <- data.frame(
+  X <- rnorm(30, 30, 5),
+  Y <- X^2 * 10 + rnorm(1, 3, 1)
+)
+
+# Do the linear regression, suppress model warnings
+linear.model_c <- lm(Y ~ X, data=problem_one_c_vector)
+model_summary <- suppressWarnings(summary(linear.model_c))
+
+# Draw a graph of the data to make sure the relationship makes sense
+plot(problem_one_c_vector$X, problem_one_c_vector$Y, pch=16, cex=2)
+abline(linear.model_c, lwd=5, col="red")
+
+# Define variables for use below
+variable_Y_pred_if_X_is <- 32.8
+coefficients <- coef(linear.model_c)
+r_squared_value <- model_summary$r.squared
+predicted_variable = data.frame(X = variable_Y_pred_if_X_is)
+
+cat("View the R-squared, F-value, and p-value through the summary below:\n")
+model_summary
+
+cat("*****************************\n")
+# Print the coefficients
+cat("\nThe coefficients of this linear model yield the following results:\n")
+print(coefficients)
+cat("\n*****************************\n")
+
+# Predict the value of Y, if X is equal to the targeted value defined above
+cat("\nIf X =", variable_Y_pred_if_X_is, "then the predicted value of Y is:\n")
+predict(linear.model_c, predicted_variable)
+cat("\n*****************************\n")
+
+# Display calculated R-squared value
+cat("\nThe R-squared value is: ", r_squared_value, "\n")
+cat("\n*****************************\n")
+```
+
+## Problem 1d
+```{r}
+# Scatterplot A for Problem 1a
+plot(problem_one_a_vector$X, problem_one_a_vector$Y, pch=16, cex=2)
+abline(linear.model_a, lwd=5, col="red")
+
+# Scatterplot B for Problem 1b
+plot(problem_one_b_vector$X, problem_one_b_vector$Y, pch=16, cex=2)
+abline(linear.model_b, lwd=5, col="red")
+
+# Scatterplot C for Problem 1c
+plot(problem_one_c_vector$X, problem_one_c_vector$Y, pch=16, cex=2)
+abline(linear.model_c, lwd=5, col="red")
+
+cat("I believe the scatterplots show that these models compare favorably because the independent variable strongly predicts the dependent variable, demonstrating a strong linear correlation across all three data instances. As the standard deviation of residuals, also known as noise, remains consistently generated and small relative to the total variance of Y, the R-squared values remain high across all three models.")
+```
+
+# Problem 2
+```{r}
+plot(BloodPressure)
+```
+## Problem 2a
+```{r}
+multiple.regression <- lm(BP ~ Age + Weight, data=BloodPressure)
+summary(multiple.regression)
+```
+## Problem 2b
+```{r}
+cat("The F Statistic of the regression model is 168.8 on 2 and 8 DF. Yes, the results produced from the regression model provide statistical evidence that the blood pressure of the patients is linearly dependent because of the closeness in the r-squared results.")
+```
+## Problem 2c
+```{r}
+y_hat <- multiple.regression$fitted.values
+y <- BloodPressure$BP
+y_mean <- mean(y)
+SSE <- sum((y - y_hat)^2)
+SSR <- sum((y_hat-y_mean)^2)
+SST <- sum((y-y_mean)^2)
+
+cat("The SSE of the regression function is:", SSE)
+cat("\nThe SSR of the regression function is:", SSR)
+cat("\nThe SST of the regression function is:", SST)
+```
+## Problem 2d
+```{r}
+summary_multiple.regression_model <- summary(multiple.regression)
+r_squared<- summary_multiple.regression_model$r.squared
+adjusted_r_squared <- summary_multiple.regression_model$adj.r.squared
+
+cat("The R-squared value is:", r_squared)
+cat("\nThe adjusted R-squared value is:", adjusted_r_squared)
+cat("\nI am able to verify the values because they match with my summary table.")
+```
+## Problem 2e
+```{r}
+cat("The result of r-squared helps use to see the variance of the model is 97% showing us that the results are suitable.")
+```
+## Problem 2f
+```{r}
+residuals <- resid(multiple.regression)
+sum_residuals<- sum(residuals)
+cat("The sum of the residuals is", sum_residuals, "which is effectively extremely close to 0. This value is due to the floating-point round-off error. It is essentially showing that the exact arithmetic sum is 0 because least squares ensures the residuals sum to zero.")
+```
+## Problem 2g
+```{r}
+mean_resid <- mean(residuals)
+cat("The mean of the residuals is also essentially 0, with mean residual value of", mean_resid, ". This follows from the same property that The ordinary least squares fit with an intercept causes residuals to sum to zero making the average (mean) basically 0.")
+```
+## Problem 2h
+```{r}
+cat("I feel like R shows us median instead of mean because the mean residual is always zero. The median also helps give us more information about the skewness of the distributions.")
+```
+## Problem 2i
+```{r}
+b_age <- summary(multiple.regression)$coefficients["Age", "Estimate"]
+se_age <- summary(multiple.regression)$coefficients["Age", "Std. Error"]
+t_age <- b_age / se_age
+df <- df.residual(multiple.regression)
+p_value_age <- 2 * pt(-abs(t_age), df)
+
+b_age; se_age; t_age; p_value_age
+```
+## Problem 2j
+```{r}
+rse <- summary(multiple.regression)$sigma
+cat("The residual standard error of", rse, "shows that on average, the predicted blood pressure values differ from the actual blood pressure values by about", round(rse, 2))
+```
+## Problem 2k
+```{r}
+b_weight <- coef(multiple.regression)["Weight"]
+b_weight
+cat("\nThis point of estimate for the coefficient of the weight variable shows us that for each 1lb increase in weight there is an estimated", round(b_weight, 3), "increase in blood pressure. These statistics are not associated with Age, as Age in this prediction remains constant.")
+```
+## Problem 2l
+```{r}
+conf_intervals <- confint(multiple.regression, level = 0.95)
+conf_intervals
+cat("\nThe confidence intervals show us the range of possible values for each model parameter.")
+```
